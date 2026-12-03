@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análisis interactivo de la Partida 29 del presupuesto chileno 2026. Devengo, pagos y autorización presupuestaria del Ministerio de las Culturas, las Artes y el Patrimonio.">
+<title>Presupuesto cultural 2026 | Partida 29</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f5f2f8;
+    --paper: #fff;
+    --ink: #241b2b;
+    --muted: #5a5063;
+    --line: #ded6e8;
+    --plum: #3e2459;
+    --accent: #624283;
+    --tint: #f2ebf9;
+    --mint: #d9eee5;
+    --green-ink: #19513b;
+    --hero: #2a1b37;
+    --hero-muted: #e6dbf1;
+    --radius: 1rem;
+    --content: 74rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--page);
+    line-height: 1.55;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-width: 0; }
+  button, input, select { font: inherit; }
+  button, select { cursor: pointer; }
+  a { color: #533173; text-underline-offset: .18em; }
+  a:hover { text-decoration-thickness: .15em; }
+  :focus-visible { outline: 3px solid #a44d20; outline-offset: 4px; }
+  .masthead :focus-visible { outline-color: #ffd998; }
+  .wrap { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
+  .skip { position: absolute; top: .5rem; left: .5rem; z-index: 3; padding: .75rem; background: #fff; transform: translateY(-160%); }
+  .skip:focus { transform: none; }
+  .masthead { color: #fff; background: var(--hero); border-bottom: .32rem solid #a58abf; }
+  .hero-content { padding: clamp(2.4rem, 6vw, 5.2rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .eyebrow { font-size: .875rem; letter-spacing: .09em; font-weight: 720; color: var(--hero-muted); }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.035em; line-height: 1.08; }
+  h1 { font-size: clamp(2.65rem, 7vw, 5.7rem); margin: .6rem 0 .8rem; }
+  .subtitle { color: var(--hero-muted); font-size: clamp(1.06rem, 2.3vw, 1.37rem); margin: 0; max-width: 43rem; }
+  .hero-meta { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; color: var(--hero-muted); font-size: .94rem; }
+  .hero-meta span { display: inline-block; }
+  .hero-thesis { max-width: 56rem; margin: 1.65rem 0 0; padding-left: 1rem; border-left: 3px solid #c2a8db; font-size: clamp(1rem, 2vw, 1.18rem); }
+  .site-nav { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  .nav-inner { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+  .nav-links { flex: 1; display: flex; gap: 0 .25rem; overflow-x: auto; scrollbar-width: thin; list-style: none; padding: 0; margin: 0; }
+  .nav-links a { display: block; white-space: nowrap; padding: .88rem .56rem; color: var(--ink); font-size: .875rem; font-weight: 670; text-decoration: none; }
+  .nav-links a:hover { color: var(--plum); text-decoration: underline; }
+  .nav-links a:focus-visible { outline-offset: -4px; }
+  .button { display: inline-flex; justify-content: center; align-items: center; gap: .35rem; background: #fff; color: var(--plum); border: 1px solid #b9a7c9; padding: .58rem .82rem; border-radius: .55rem; font-weight: 690; text-decoration: none; line-height: 1.3; }
+  .button:hover { background: var(--tint); }
+  .button-primary { color: #fff; background: var(--plum); border-color: var(--plum); }
+  .button-primary:hover { background: #51346d; }
+  .nav-reset { white-space: nowrap; margin: .3rem 0; font-size: .9rem; }
+  main { padding: 1.55rem 0 3.6rem; }
+  section[id], header[id], article[id] { scroll-margin-top: 5rem; }
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .85rem; margin: 0 0 1rem; }
+  .stat { padding: .95rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; min-width: 0; }
+  .stat dt { font-size: .875rem; color: var(--muted); font-weight: 650; }
+  .stat dd { margin: .25rem 0 0; color: var(--plum); font-size: clamp(1rem, 1.5vw, 1.27rem); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { background: var(--tint); color: var(--ink); padding: .9rem 1rem; border-radius: .6rem; border-left: 4px solid var(--accent); }
+  .note p { margin: 0; }
+  .note p + p { margin-top: .45rem; }
+  .panel { margin-top: 1.45rem; padding: clamp(1rem, 3.4vw, 2.4rem); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+  .section-head { margin-bottom: 1.1rem; }
+  h2 { font-size: clamp(1.95rem, 4.1vw, 3.18rem); margin: 0 0 .65rem; }
+  h3 { margin: 1rem 0 .5rem; font-size: 1.23rem; line-height: 1.32; }
+  p { margin: .55rem 0; }
+  .section-head > p { max-width: 62rem; }
+  .muted, .caption { color: var(--muted); }
+  .caption { font-size: .9rem; }
+  .explorer-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1rem; }
+  .explorer-layout > *, .macro-grid > * { min-width: 0; }
+  .filter { max-width: 31rem; display: grid; gap: .32rem; margin: .8rem 0; }
+  label { font-weight: 680; }
+  input[type="search"], input[type="number"], select { min-height: 2.65rem; width: 100%; border: 1px solid #9a8aa9; color: var(--ink); background: #fff; padding: .45rem .6rem; border-radius: .45rem; }
+  select { appearance: none; padding-right: 2rem; background-image: linear-gradient(45deg, transparent 50%, var(--plum) 50%), linear-gradient(135deg, var(--plum) 50%, transparent 50%); background-position: right 1rem center, right .68rem center; background-size: .33rem .33rem; background-repeat: no-repeat; }
+  .chart { margin: 0; border: 1px solid var(--line); border-radius: .75rem; padding: .86rem; background: #fbf9fd; }
+  .chart figcaption { margin-bottom: .7rem; }
+  .chart figcaption strong { display: block; }
+  .bars { display: grid; gap: .36rem; }
+  .bars-long { max-height: 31rem; overflow-y: auto; padding: .22rem .36rem .25rem .18rem; scrollbar-width: thin; }
+  .bar-row { display: grid; gap: .24rem; width: 100%; text-align: left; background: #fff; color: var(--ink); border: 1px solid #e4dced; border-radius: .48rem; padding: .48rem .55rem; }
+  .bar-row:hover, .bar-row[aria-pressed="true"] { border-color: #795d92; background: var(--tint); }
+  .bar-row[aria-pressed="true"] { box-shadow: inset .23rem 0 0 var(--accent); }
+  .bar-label { display: flex; justify-content: space-between; gap: .6rem; align-items: start; font-size: .875rem; line-height: 1.28; }
+  .bar-label strong { color: var(--plum); white-space: nowrap; }
+  .track { display: block; border-radius: 1rem; height: .47rem; background: #e9e0f1; overflow: hidden; }
+  .track > span { display: block; height: 100%; width: var(--width); background: var(--accent); border-radius: inherit; }
+  .bar-row[aria-pressed="true"] .track > span, .target-bar .track > span { background: #257357; }
+  .selection { min-height: 2.95rem; padding: .52rem .65rem; margin: .65rem 0 0; font-size: .9rem; background: #fff; border-radius: .4rem; border: 1px solid var(--line); }
+  .table-region { border: 1px solid var(--line); border-radius: .65rem; overflow: auto; max-width: 100%; }
+  .table-region.long { max-height: 35rem; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  caption { text-align: left; font-size: .875rem; padding: .6rem .75rem; color: var(--muted); }
+  th, td { text-align: left; padding: .61rem .65rem; border-bottom: 1px solid #ebe5f0; vertical-align: top; }
+  th { background: #f0eaf6; color: var(--plum); line-height: 1.25; font-size: .875rem; font-weight: 720; }
+  th.numeric, td.numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th.shy, td.shy { min-width: 9.1rem; }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  tbody tr[data-active="true"] > * { background: #f4edf9; }
+  tr.total td, tr.total th { font-weight: 750; background: #f4edf9; }
+  table small { display: block; color: var(--muted); font-size: .825rem; }
+  .sort { color: inherit; font-weight: inherit; font-size: inherit; text-align: inherit; background: transparent; border: 0; padding: .1rem .12rem; }
+  .sort:hover { text-decoration: underline; }
+  .sort .mark { margin-left: .18rem; }
+  .pick { padding: .12rem .15rem; border: 0; border-radius: .2rem; background: transparent; color: var(--plum); text-decoration: underline; text-underline-offset: .16em; font-size: .92rem; text-align: left; line-height: 1.35; }
+  .pick[aria-pressed="true"] { color: #174b37; font-weight: 740; }
+  .wide-table { min-width: 62rem; }
+  .monthly-table { min-width: 47rem; }
+  .figure-info { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .85rem; }
+  .tag { color: var(--green-ink); background: var(--mint); font-weight: 680; font-size: .875rem; padding: .34rem .55rem; border-radius: .38rem; }
+  details { margin: .85rem 0 0; border: 1px solid var(--line); border-radius: .6rem; padding: .63rem .8rem; background: #fbf9fd; }
+  summary { cursor: pointer; color: var(--plum); font-weight: 720; padding: .12rem .1rem; }
+  details[open] > summary { margin-bottom: .68rem; }
+  .macro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .scenario { margin: 1rem 0; padding: .95rem 1rem 1.05rem; border-radius: .7rem; background: var(--tint); }
+  .scenario h3 { margin-top: 0; }
+  .scenario-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 7.2rem; gap: .75rem; align-items: start; margin: .7rem 0; }
+  .field { display: grid; gap: .3rem; }
+  input[type="range"] { accent-color: var(--accent); min-height: 2.65rem; width: 100%; margin: 0; }
+  .scenario-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; margin: .75rem 0; }
+  .scenario-stats .stat { padding: .67rem .72rem; }
+  .scenario-stats dd { font-size: clamp(1.02rem, 2.3vw, 1.46rem); }
+  .scenario-bars { display: grid; gap: .5rem; margin: 1rem 0 .45rem; }
+  .scenario-bars .bar-label { margin-bottom: .24rem; }
+  .formula { display: block; overflow-wrap: anywhere; margin: .7rem 0; padding: .7rem .78rem; border-radius: .45rem; background: var(--tint); color: var(--plum); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .source { color: var(--muted); font-size: .87rem; }
+  .findings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+  .finding { padding: .8rem .85rem; border-radius: .6rem; border: 1px solid var(--line); background: #fbf9fd; }
+  .finding h3 { margin-top: 0; }
+  .downloads { display: flex; flex-wrap: wrap; gap: .6rem; margin: .75rem 0; }
+  .method-list { padding-left: 1.3rem; }
+  .method-list > li + li { margin-top: .4rem; }
+  .fingerprint { overflow-wrap: anywhere; }
+  pre { color: #2c2335; background: #f5f0f8; padding: .82rem; overflow: auto; border-radius: .5rem; font-size: .825rem; }
+  footer { padding: 1.1rem 0 2rem; color: var(--muted); border-top: 1px solid var(--line); }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (max-width: 62rem) {
+    .explorer-layout { grid-template-columns: 1fr; }
+    .bars-long { max-height: 22rem; }
+    .stats { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  }
+  @media (max-width: 47rem) {
+    .wrap { width: calc(100% - 1.3rem); }
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; }
+    .stats .stat { padding-inline: .65rem; }
+    .stats .stat dd { font-size: clamp(.875rem, 4vw, 1.15rem); }
+    .panel { margin-top: .95rem; }
+    .macro-grid, .findings { grid-template-columns: 1fr; }
+    .scenario-fields { grid-template-columns: minmax(0,1fr) 6.5rem; }
+    .scenario-fields .chapter-select { grid-column: 1 / -1; }
+    .scenario-stats { grid-template-columns: 1fr; }
+    .nav-reset { font-size: .84rem; padding: .5rem; }
+    .hero-content { padding-top: 2rem; }
+  }
+  @media print {
+    body { background: #fff; }
+    .site-nav, .filter, .downloads { display: none; }
+    .wrap { width: 100%; }
+    .panel, .chart, .finding { break-inside: avoid; }
+    .masthead { color: #241b2b; background: #fff; }
+    .eyebrow, .subtitle, .hero-meta { color: #241b2b; }
+    .table-region, .bars-long { max-height: none; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="masthead" id="inicio">
+  <div class="wrap hero-content">
+    <div class="eyebrow">MACROECONOMÍA I · PARTIDA 29</div>
+    <h1>Presupuesto cultural 2026</h1>
+    <p class="subtitle">Ministerio de las Culturas, las Artes y el Patrimonio</p>
+    <div class="hero-meta">
+      <span>Enero a octubre de 2026</span>
+      <span>Benjamín Godoy, Samir Hammad y Misael Sepúlveda</span>
+    </div>
+    <p class="hero-thesis" id="tesis-inicio"></p>
+  </div>
+</header>
+<nav class="site-nav" aria-label="Secciones">
+  <div class="wrap nav-inner">
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#ministerio">Ministerio</a></li>
+      <li><a href="#institucion">Institución A</a></li>
+      <li><a href="#ley">Pagos y ley</a></li>
+      <li><a href="#macro">Escenario y macro</a></li>
+      <li><a href="#hallazgos">Hallazgos</a></li>
+      <li><a href="#metodo">Datos y método</a></li>
+    </ul>
+    <button class="button nav-reset" type="button" id="reset">Restablecer</button>
+  </div>
+</nav>
+<div class="sr-only" id="reset-status" role="status"></div>
+<main class="wrap" id="contenido">
+  <noscript><p class="note">Activa JavaScript en el navegador para ver los datos, los gráficos y el escenario.</p></noscript>
+  <dl class="stats" aria-label="Indicadores de la partida">
+    <div class="stat"><dt>Devengado del CSV</dt><dd id="total-accrued"></dd></div>
+    <div class="stat"><dt>Pagos registrados</dt><dd id="total-paid"></dd></div>
+    <div class="stat"><dt>Transacciones del CSV</dt><dd id="total-count"></dd></div>
+    <div class="stat"><dt>Capítulos</dt><dd id="total-chapters"></dd></div>
+    <div class="stat"><dt>Áreas registradas</dt><dd id="total-areas"></dd></div>
+  </dl>
+  <aside class="note" aria-label="Alcance de las dos fuentes">
+    <p><strong>El devengo y el pago se registran en momentos distintos.</strong> La suma de <code>sum</code> del CSV institucional coincide peso por peso con el devengo mensual del portal. Los pagos se verificaron en la vista «Pago / Devengo», con el mismo corte al 31 de octubre de 2026. Las tablas muestran cuál de los dos valores usan.</p>
+    <p>La Partida 29 cubre dos subsecretarías y el Servicio Nacional del Patrimonio Cultural, con una autorización inicial de <strong id="total-law"></strong>. <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1170">Ley N.º 21.796, p. impresa 1158 (PDF 1170)</a>.</p>
+  </aside>
+
+  <section class="panel" id="ministerio" aria-labelledby="ministerio-title">
+    <div class="section-head">
+      <h2 id="ministerio-title">Explorador del ministerio</h2>
+      <p id="ministerio-intro"></p>
+    </div>
+    <div class="filter">
+      <label for="ministerio-search">Buscar capítulo por nombre o código</label>
+      <input id="ministerio-search" type="search" placeholder="Ej. Patrimonio" autocomplete="off">
+      <div class="caption" role="status" id="ministerio-filter-status"></div>
+    </div>
+    <div class="explorer-layout">
+      <figure class="chart" aria-labelledby="ministerio-chart-title">
+        <figcaption id="ministerio-chart-title"><strong>Participación por capítulo</strong><span class="caption">Porcentaje del monto ministerial del CSV.</span></figcaption>
+        <div class="bars" id="ministerio-bars"></div>
+        <p class="selection" id="ministerio-selection" aria-live="polite"></p>
+      </figure>
+      <div class="table-region" role="region" tabindex="0" aria-label="Tabla de todos los capítulos filtrados">
+        <table>
+          <caption>Ranking por devengo. El acumulado se calcula sobre el universo completo.</caption>
+          <thead id="ministerio-head"></thead>
+          <tbody id="ministerio-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="figure-info" id="ministerio-summary"></div>
+    <p class="caption">Ordena con los encabezados y selecciona un capítulo en la tabla o el gráfico para destacar sus valores.</p>
+  </section>
+
+  <section class="panel" id="institucion" aria-labelledby="institucion-title">
+    <div class="section-head">
+      <h2 id="institucion-title">Explorador de la Institución A</h2>
+      <p id="institucion-intro"></p>
+    </div>
+    <div class="filter">
+      <label for="institucion-search">Buscar área por nombre o código</label>
+      <input id="institucion-search" type="search" placeholder="Ej. Coquimbo o 004" autocomplete="off">
+      <div class="caption" role="status" id="institucion-filter-status"></div>
+    </div>
+    <div class="explorer-layout">
+      <figure class="chart" aria-labelledby="institucion-chart-title">
+        <figcaption id="institucion-chart-title"><strong>Participación por área</strong><span class="caption">Porcentaje del monto del capítulo 01 del CSV.</span></figcaption>
+        <div class="bars bars-long" id="institucion-bars" tabindex="0" aria-label="Gráfico de todas las áreas filtradas"></div>
+        <p class="selection" id="institucion-selection" aria-live="polite"></p>
+      </figure>
+      <div class="table-region long" role="region" tabindex="0" aria-label="Tabla de todas las áreas filtradas">
+        <table>
+          <caption>Montos en pesos chilenos. La participación usa el total del capítulo.</caption>
+          <thead id="institucion-head"></thead>
+          <tbody id="institucion-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <p id="area-comparison"></p>
+    <p id="average-note" class="caption"></p>
+  </section>
+
+  <section class="panel" id="ley" aria-labelledby="ley-title">
+    <div class="section-head">
+      <h2 id="ley-title">Pagos y Ley de Presupuestos</h2>
+      <p>Se incluyen los tres capítulos de la Partida 29. La autorización inicial usa el total de <strong>GASTOS</strong> de todos los programas de cada capítulo. La tasa es el monto a octubre dividido por la autorización anual en pesos. La diferencia se calcula como tasa menos 75,00 %, en puntos porcentuales.</p>
+    </div>
+    <div class="table-region" role="region" tabindex="0" aria-label="Comparación de las dos tasas con la autorización">
+      <table class="wide-table">
+        <caption>El 75,00 % es el referente fijo de la guía. Las referencias indican la página impresa y la posición en el visor PDF.</caption>
+        <thead><tr>
+          <th scope="col" class="shy">Capítulo</th>
+          <th scope="col" class="numeric">Devengado CSV</th>
+          <th scope="col" class="numeric">Pagado DIPRES</th>
+          <th scope="col" class="numeric">Autorización inicial</th>
+          <th scope="col" class="numeric">Tasa CSV y brecha</th>
+          <th scope="col" class="numeric">Tasa de pagos y brecha</th>
+          <th scope="col">Ley</th>
+        </tr></thead>
+        <tbody id="ley-body"></tbody>
+      </table>
+    </div>
+    <p id="ley-method-note" class="caption"></p>
+    <details>
+      <summary>Detalle de la autorización por programa</summary>
+      <div class="table-region" role="region" tabindex="0" aria-label="Montos legales de todos los programas">
+        <table>
+          <caption>Fila GASTOS de cada programa en miles de pesos. La suma se concilia con el resumen por capítulo.</caption>
+          <thead><tr><th scope="col">Capítulo</th><th scope="col">Programa</th><th scope="col" class="numeric">Miles de $</th><th scope="col">Página de la ley</th></tr></thead>
+          <tbody id="programas-body"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="macro" aria-labelledby="macro-title">
+    <div class="section-head">
+      <h2 id="macro-title">Escenario y análisis macroeconómico</h2>
+      <p>Ajusta la meta para comparar el total de pagos observados con una referencia de la autorización inicial.</p>
+    </div>
+    <div class="scenario">
+      <h3>Escenario de pagos</h3>
+      <div class="scenario-fields">
+        <div class="field chapter-select"><label for="scenario-chapter">Capítulo</label><select id="scenario-chapter"></select></div>
+        <div class="field"><label for="scenario-slider">Ajustar meta presupuestaria</label><input id="scenario-slider" type="range" min="0" max="100" step="0.01" value="75"></div>
+        <div class="field"><label for="scenario-percent">Meta (%)</label><input id="scenario-percent" type="number" min="0" max="100" step="0.01" value="75.00" inputmode="decimal" aria-describedby="scenario-help"></div>
+      </div>
+      <p class="caption" id="scenario-help">Valores de 0,00 % a 100,00 %. Inicio en 75,00 %. El monto objetivo se redondea al peso.</p>
+      <div role="status" id="scenario-result">
+        <dl class="scenario-stats">
+          <div class="stat"><dt>Pagos registrados</dt><dd id="scenario-paid"></dd></div>
+          <div class="stat"><dt>Monto objetivo</dt><dd id="scenario-target"></dd></div>
+          <div class="stat"><dt>Objetivo menos pagos</dt><dd id="scenario-gap"></dd></div>
+        </dl>
+        <p id="scenario-description"></p>
+      </div>
+      <div class="scenario-bars">
+        <div><div class="bar-label"><span>Pagado sobre autorización anual</span><strong id="scenario-actual-label"></strong></div><span class="track" aria-hidden="true"><span id="scenario-actual-bar"></span></span></div>
+        <div class="target-bar"><div class="bar-label"><span>Meta del escenario</span><strong id="scenario-target-label"></strong></div><span class="track" aria-hidden="true"><span id="scenario-target-bar"></span></span></div>
+      </div>
+      <p id="scenario-csv" class="caption"></p>
+      <p class="source">Autorización inicial de GASTOS de la <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1172">Ley N.º 21.796, p. impresa 1160 (PDF 1172)</a>. Los pagos se obtienen de <a href="https://presupuestoabierto.gob.cl/institutions/29?view=progress">Presupuesto Abierto, vista «Pago / Devengo»</a>.</p>
+    </div>
+    <div class="macro-grid">
+      <article aria-labelledby="da-title">
+        <h3 id="da-title">Demanda agregada</h3>
+        <p class="formula">Y = C + I + G + (X − M)</p>
+        <p><strong>C</strong> es el consumo privado, <strong>I</strong> la inversión pública y privada, incluidas las existencias, <strong>G</strong> el consumo final del gobierno, y <strong>X − M</strong> las exportaciones netas. Con esta convención, la inversión pública se cuenta en <strong>I</strong>. <a href="https://www.bcentral.cl/documents/33528/2549428/Cuentas_Nacionales_metodos_fuentes_ref18.pdf.pdf/e1273fe9-bf35-461b-1ee7-88a74569089a?t=1669715629056#page=110">Banco Central de Chile, p. impresa 108 (PDF 110)</a>.</p>
+        <ul class="method-list">
+          <li><strong>Compras de bienes y servicios.</strong> El programa 29.01.01 autoriza 6.779.210 miles de pesos en el subtítulo 22. Los insumos y servicios consumidos en la producción pública cultural contribuyen a G cuando se prestan o utilizan. <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1173">Ley, p. impresa 1161 (PDF 1173)</a>.</li>
+          <li><strong>Pase Cultural.</strong> La ley autoriza 8.890.779 miles de pesos como transferencia corriente al sector privado. Su canal hacia C ocurre cuando los beneficiarios lo usan en compras culturales. El aumento neto depende del uso del beneficio y de cuánto sustituye compras que ya se habrían hecho. <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1173">Ley, p. impresa 1161 (PDF 1173)</a>.</li>
+          <li><strong>Proyectos de inversión patrimonial.</strong> El programa 29.03.01 contempla 51.767.213 miles de pesos en iniciativas de inversión. Las obras ejecutadas forman capital y pueden elevar I. Si una obra está financiada mediante una transferencia, su contribución se contabiliza al ejecutar la inversión. <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1191">Ley, p. impresa 1179 (PDF 1191)</a>.</li>
+        </ul>
+        <p>El servicio de la deuda figura entre los usos legales. El pago de principal reduce un pasivo financiero. Para relacionar un pago con la demanda final hay que identificar el bien, servicio, inversión o consumo adicional asociado. <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1170">Ley, p. impresa 1158 (PDF 1170)</a>.</p>
+      </article>
+      <article aria-labelledby="mult-title">
+        <h3 id="mult-title">Multiplicador</h3>
+        <p>En un modelo simple de economía abierta, el gasto autónomo adicional genera ingreso. Parte de ese ingreso se destina a consumo y da lugar a nuevas rondas de gasto. El ahorro, los impuestos proporcionales y las importaciones reducen cada ronda.</p>
+        <p class="formula">k = 1 / [1 − c(1 − t) + m]</p>
+        <p><strong>c</strong> es la propensión marginal a consumir, <strong>t</strong> la tasa marginal de impuestos y <strong>m</strong> la propensión marginal a importar respecto del ingreso. El modelo supone precios fijos, capacidad productiva disponible y ausencia de una compensación de política en el ejercicio.</p>
+        <p>Sea <strong>D</strong> la brecha positiva del escenario, <strong>α</strong> la fracción que financia demanda pública final doméstica adicional, <strong>β</strong> la fracción destinada a transferencias a hogares y <strong>cₕ</strong> la proporción de esas transferencias que se traduce en consumo doméstico adicional. Por definición, α + β ≤ 1.</p>
+        <p class="formula" id="mult-formula"></p>
+        <p>Si el calendario solo adelanta el pago de una obligación por producción realizada, el efecto de primera ronda por demanda nueva en este modelo es cero. El eventual efecto de liquidez del receptor requiere información adicional. La base agrupada y la ley permiten calcular D. Estimar α, β, cₕ, c, t y m requiere evidencia adicional.</p>
+      </article>
+      <article aria-labelledby="fund-title">
+        <h3 id="fund-title">Financiamiento</h3>
+        <p id="fund-text"></p>
+        <details>
+          <summary>Cuadro de ingresos de la partida</summary>
+          <div class="table-region" role="region" tabindex="0" aria-label="Fuentes de ingresos autorizadas">
+            <table>
+              <thead><tr><th scope="col">Subtítulo</th><th scope="col">Fuente</th><th scope="col" class="numeric">Miles de $</th><th scope="col" class="numeric">Participación</th></tr></thead>
+              <tbody id="ingresos-body"></tbody>
+            </table>
+          </div>
+        </details>
+        <p>Una aceleración dentro del marco anual podría financiarse con la programación de caja del aporte fiscal. Si desplaza otros desembolsos, la demanda agregada depende también del gasto desplazado. Un aumento fiscal neto con impuestos afectaría el ingreso disponible. El endeudamiento podría elevar el costo de financiamiento y desplazar inversión privada según la respuesta de las tasas. La fuente efectiva de fondos de un escenario requiere información de caja y decisiones presupuestarias.</p>
+      </article>
+      <article aria-labelledby="tesis-title">
+        <h3 id="tesis-title">Tesis</h3>
+        <p id="tesis-text"></p>
+        <p><strong>Hipótesis.</strong> Acelerar compras y proyectos que todavía deben ejecutarse puede aumentar la demanda de servicios y obras culturales. Al acelerar transferencias, el canal depende de la decisión de gasto de sus destinatarios.</p>
+        <p><strong>Límite.</strong> La base identifica áreas administrativas y totales. Para concluir sobre el impulso macroeconómico, se necesita el gasto final adicional, su fecha de ejecución, su componente importado y su financiamiento.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="hallazgos" aria-labelledby="hallazgos-title">
+    <div class="section-head"><h2 id="hallazgos-title">Hallazgos y conclusiones</h2></div>
+    <div class="findings">
+      <article class="finding">
+        <h3>Concentración entre capítulos</h3>
+        <p id="finding-concentration"></p>
+        <p>Este patrón prioriza dónde mirar al explicar el total ministerial. Evaluar desempeño exige además metas, fechas y productos.</p>
+        <a href="#ministerio">Ver ranking y acumulado</a>
+      </article>
+      <article class="finding">
+        <h3>Predominio del área central</h3>
+        <p id="finding-area"></p>
+        <p>Las áreas localizan el registro administrativo. Para establecer distribución territorial de beneficios se necesitan datos de los destinatarios.</p>
+        <a href="#institucion">Ver gráfico y tabla de áreas</a>
+      </article>
+      <article class="finding">
+        <h3>Distancia al 75,00 %</h3>
+        <p id="finding-gap"></p>
+        <p>El referente compara una fecha de corte con un presupuesto anual. Interpretar la diferencia exige conocer el calendario de ejecución.</p>
+        <a href="#ley">Ver tasas y páginas de la ley</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="metodo" aria-labelledby="metodo-title">
+    <div class="section-head">
+      <h2 id="metodo-title">Datos y método</h2>
+      <p id="data-period"></p>
+    </div>
+    <div class="downloads">
+      <button type="button" class="button button-primary" id="download-final">Descargar CSV final</button>
+      <button type="button" class="button" id="download-original">Descargar CSV original</button>
+    </div>
+    <p class="caption">El archivo final de descarga es el mismo texto CSV que utiliza el HTML para los cálculos.</p>
+    <details>
+      <summary>Fuentes, filtro y unidades</summary>
+      <ul class="method-list">
+        <li><strong>Base por área.</strong> Dirección de Presupuestos, Presupuesto Abierto, Instituciones, partida 29, botón CSV bajo el gráfico de bloques. Se filtró la partida 29, se preservaron los códigos con ceros iniciales y se ordenaron las filas por partida, capítulo y área. Se conservaron los ocho campos, los nombres, los montos y los conteos. <a href="https://presupuestoabierto.gob.cl/institutions/29">CSV institucional de la partida</a>.</li>
+        <li><strong>Serie de contraste.</strong> Tabla visible «Pago / Devengo» para el ministerio y sus capítulos. Se sumaron los meses de enero a octubre. Los montos de pago complementan el CSV de ocho columnas. <a href="https://presupuestoabierto.gob.cl/institutions/29?view=progress">Ministerio</a>, <a href="https://presupuestoabierto.gob.cl/institutions/29/01?view=progress">capítulo 01</a>, <a href="https://presupuestoabierto.gob.cl/institutions/29/02?view=progress">capítulo 02</a> y <a href="https://presupuestoabierto.gob.cl/institutions/29/03?view=progress">capítulo 03</a>.</li>
+        <li><strong>Autorización.</strong> Ley N.º 21.796, edición de DIPRES indicada en la guía, ajustada al fallo del Tribunal Constitucional y a la Ley N.º 21.806. El cuadro se usa como referencia anual inicial. Montos en miles de pesos para los subtítulos de ingreso y las filas GASTOS. Se convierten a pesos multiplicando por 1.000. <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1170">Ley, p. impresa 1158 (PDF 1170)</a> y <a href="https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf#page=1172">p. impresa 1160 (PDF 1172)</a>.</li>
+      </ul>
+      <p class="caption fingerprint">SHA-256 del CSV final <code id="file-hash"></code></p>
+    </details>
+    <details>
+      <summary>Conciliaciones V1 a V5</summary>
+      <div class="table-region" role="region" tabindex="0" aria-label="Resultados de las validaciones">
+        <table>
+          <thead><tr><th scope="col">Validación</th><th scope="col">Operación y resultado</th></tr></thead>
+          <tbody id="validaciones-body"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Contraste mensual de devengo y pagos</summary>
+      <p id="monthly-note"></p>
+      <div class="table-region" role="region" tabindex="0" aria-label="Serie mensual de devengo y pagos registrados">
+        <table class="monthly-table">
+          <caption>Montos en pesos. Fuente oficial <a href="https://presupuestoabierto.gob.cl/institutions/29?view=progress">Presupuesto Abierto, «Pago / Devengo»</a>.</caption>
+          <thead><tr><th scope="col">Mes</th><th scope="col" class="numeric">Devengo ministerial</th><th scope="col" class="numeric">Pagado ministerial</th><th scope="col" class="numeric">Pagado capítulo 01</th><th scope="col" class="numeric">Pagado capítulo 02</th><th scope="col" class="numeric">Pagado capítulo 03</th></tr></thead>
+          <tbody id="mensual-body"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Registro de IA y comprobaciones</summary>
+      <p><strong>Herramienta.</strong> ChatGPT (Codex) apoyó la inspección del portal, la depuración, la programación del HTML, la revisión de la ley y la redacción de la hipótesis. El equipo indicó la partida asignada y los nombres de los integrantes.</p>
+      <p><strong>Procedimientos.</strong> Se pidió estructurar un análisis con las ocho columnas oficiales, sumar <code>sum</code> y <code>count</code> por código, cotejar las filas GASTOS y construir el escenario con la autorización en pesos. La agrupación y la tasa de pagos se calcularon en Python y se volvieron a calcular en JavaScript a partir de los datos incorporados.</p>
+      <ol class="method-list" id="ia-checks"></ol>
+      <p><strong>Interpretación contrastada.</strong> La primera lectura del CSV como pagos se corrigió al comprobar que su suma coincide exactamente con el devengo mensual y supera los pagos registrados. El cuadro legal conserva la comparación con el CSV solicitado, muestra además la tasa de pagos y restringe el escenario de pagos a esa segunda serie. Los conteos se conservan como documentos del CSV. <a href="https://presupuestoabierto.gob.cl/institutions/29?view=progress">Contraste en el portal oficial</a>.</p>
+      <p><strong>Decisiones adoptadas.</strong> Se conservó la base institucional, se ordenaron los códigos sin alterar valores y se mantuvo el referente del curso. La selección inicial corresponde al capítulo que cumple la regla de la Institución A. El 75,00 % se interpreta como convención del ejercicio.</p>
+    </details>
+    <details>
+      <summary>Código de los cálculos</summary>
+      <p>Funciones ejecutadas por este mismo archivo. El código completo está disponible al ver el código fuente del HTML.</p>
+      <pre id="calculation-code" tabindex="0"></pre>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap">Desafío de Macroeconomía I · Análisis del presupuesto ministerial 2026</div></footer>
+<script type="application/json" id="budget-data">{"partida":"29","downloaded":"3 de diciembre de 2026","cutoff":"31 de octubre de 2026","csvOriginal":"partida,capitulo,area,nombre_partida,nombre_capitulo,nombre_area,count,sum\r\n29,01,012,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI MAGALLANES,518,1417099108\r\n29,01,013,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI METROPOLITANA,1812,25941142162\r\n29,01,014,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SUBSECRETARIA,7517,110384787500\r\n29,01,015,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI LOS RÍOS,611,3101564666\r\n29,01,016,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ARICA Y PARINACOTA,532,1787872056\r\n29,01,017,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ÑUBLE,362,1935749585\r\n29,01,008,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI BIOBÍO,820,4245195113\r\n29,01,002,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ANTOFAGASTA,352,1732671786\r\n29,01,003,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ATACAMA,472,1787159593\r\n29,01,004,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI COQUIMBO,612,2721204732\r\n29,01,007,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI MAULE,661,2573738115\r\n29,01,011,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI AYSÉN,506,2266874967\r\n29,01,009,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ARAUCANÍA,641,3367145622\r\n29,01,005,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI VALPARAÍSO,1217,10028945528\r\n29,01,010,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI LOS LAGOS,526,3738880163\r\n29,01,006,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI OHIGGINS,702,1882765743\r\n29,01,001,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI TARAPACÁ,563,2147226159\r\n29,02,001,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DEL PATRIMONIO CULTURAL,DIRECCIÓN DEL SERVICIO,656,2440725519\r\n29,03,018,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE AYSÉN,478,375850500\r\n29,03,001,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,4489,48402159506\r\n29,03,011,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE COQUIMBO,1045,895674865\r\n29,03,023,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,CONSEJO MONUMENTOS NACIONALES,2094,8417471182\r\n29,03,024,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,BIBLIOREDES,1422,20658624445\r\n29,03,015,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DEL BÍO - BÍO,717,1079100730\r\n29,03,016,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE LA ARAUCANÍA,376,352870237\r\n29,03,003,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO NACIONAL DE BELLAS ARTES,244,689591874\r\n29,03,004,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO NACIONAL DE HISTORIA NATURAL,293,696926640\r\n29,03,005,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO HISTÓRICO NACIONAL,362,645108046\r\n29,03,006,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,BIBLIOTECA NACIONAL,467,771923041\r\n29,03,009,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE ANTOFAGASTA,495,589666428\r\n29,03,010,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE ATACAMA,408,376051023\r\n29,03,017,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE LOS LAGOS,729,399730409\r\n29,03,019,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE MAGALLANES,470,470205947\r\n29,03,022,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,ARCHIVO NACIONAL,414,1322624123\r\n29,03,020,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO ISLA DE PASCUA,12,17478664\r\n29,03,007,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,CENTRO NACIONAL CONSERVACIÓN Y RESTAURACIÓN,186,144853975\r\n29,03,032,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DEL ÑUBLE,293,183225005\r\n29,03,033,\"MINISTERIO DE LAS CULTURAS, LAS ARTES Y EL PATRIMO\",SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEOS NACIONALES,1075,12503952977\r\n29,03,012,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE VALPARAÍSO,643,857234443\r\n29,03,029,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE LOS RÍOS,447,369986421\r\n29,03,034,\"MINISTERIO DE LAS CULTURAS, LAS ARTES Y EL PATRIMO\",SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,FOMENTO DEL ACCESO AL PATRIMONIO Y APOYO A ORGANIZ,295,14567495550","csvFinal":"partida,capitulo,area,nombre_partida,nombre_capitulo,nombre_area,count,sum\r\n29,01,001,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI TARAPACÁ,563,2147226159\r\n29,01,002,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ANTOFAGASTA,352,1732671786\r\n29,01,003,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ATACAMA,472,1787159593\r\n29,01,004,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI COQUIMBO,612,2721204732\r\n29,01,005,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI VALPARAÍSO,1217,10028945528\r\n29,01,006,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI OHIGGINS,702,1882765743\r\n29,01,007,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI MAULE,661,2573738115\r\n29,01,008,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI BIOBÍO,820,4245195113\r\n29,01,009,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ARAUCANÍA,641,3367145622\r\n29,01,010,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI LOS LAGOS,526,3738880163\r\n29,01,011,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI AYSÉN,506,2266874967\r\n29,01,012,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI MAGALLANES,518,1417099108\r\n29,01,013,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI METROPOLITANA,1812,25941142162\r\n29,01,014,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SUBSECRETARIA,7517,110384787500\r\n29,01,015,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI LOS RÍOS,611,3101564666\r\n29,01,016,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ARICA Y PARINACOTA,532,1787872056\r\n29,01,017,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DE LAS CULTURAS Y LAS ARTES,SEREMI ÑUBLE,362,1935749585\r\n29,02,001,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SUBSECRETARIA DEL PATRIMONIO CULTURAL,DIRECCIÓN DEL SERVICIO,656,2440725519\r\n29,03,001,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,4489,48402159506\r\n29,03,003,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO NACIONAL DE BELLAS ARTES,244,689591874\r\n29,03,004,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO NACIONAL DE HISTORIA NATURAL,293,696926640\r\n29,03,005,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO HISTÓRICO NACIONAL,362,645108046\r\n29,03,006,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,BIBLIOTECA NACIONAL,467,771923041\r\n29,03,007,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,CENTRO NACIONAL CONSERVACIÓN Y RESTAURACIÓN,186,144853975\r\n29,03,009,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE ANTOFAGASTA,495,589666428\r\n29,03,010,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE ATACAMA,408,376051023\r\n29,03,011,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE COQUIMBO,1045,895674865\r\n29,03,012,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE VALPARAÍSO,643,857234443\r\n29,03,015,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DEL BÍO - BÍO,717,1079100730\r\n29,03,016,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE LA ARAUCANÍA,376,352870237\r\n29,03,017,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE LOS LAGOS,729,399730409\r\n29,03,018,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE AYSÉN,478,375850500\r\n29,03,019,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE MAGALLANES,470,470205947\r\n29,03,020,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEO ISLA DE PASCUA,12,17478664\r\n29,03,022,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,ARCHIVO NACIONAL,414,1322624123\r\n29,03,023,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,CONSEJO MONUMENTOS NACIONALES,2094,8417471182\r\n29,03,024,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,BIBLIOREDES,1422,20658624445\r\n29,03,029,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DE LOS RÍOS,447,369986421\r\n29,03,032,MINISTERIO DE LAS CULTURAS LAS ARTES Y EL PATRIMONIO,SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,SNPC REGIÓN DEL ÑUBLE,293,183225005\r\n29,03,033,\"MINISTERIO DE LAS CULTURAS, LAS ARTES Y EL PATRIMO\",SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,MUSEOS NACIONALES,1075,12503952977\r\n29,03,034,\"MINISTERIO DE LAS CULTURAS, LAS ARTES Y EL PATRIMO\",SERVICIO NACIONAL DEL PATRIMONIO CULTURAL,FOMENTO DEL ACCESO AL PATRIMONIO Y APOYO A ORGANIZ,295,14567495550\r\n","csvFinalHash":"f40c1ef4e3aa8ac6869f4e44d438ad1c53ca670e9d86f8388be386256642ec32","chapters":{"01":{"name":"Subsecretaría de las Culturas y las Artes","lawTotal":311731164,"programs":[["01","Subsecretaría de las Culturas y las Artes",111635552,1161,1173],["02","Fondos Culturales y Artísticos",95767152,1165,1177],["03","Instituciones Colaboradoras en el Acceso al Arte y la Cultura",39794003,1169,1181],["04","Fomento a las Organizaciones y al Desarrollo Cultural",47928592,1172,1184],["05","Formación Artística Temprana",16605865,1175,1187]]},"02":{"name":"Subsecretaría del Patrimonio Cultural","lawTotal":3335930,"programs":[["01","Subsecretaría del Patrimonio Cultural",3335930,1177,1189]]},"03":{"name":"Servicio Nacional del Patrimonio Cultural","lawTotal":212259106,"programs":[["01","Servicio Nacional del Patrimonio Cultural",121993909,1179,1191],["02","Red de Bibliotecas Públicas",33475665,1182,1194],["03","Consejo de Monumentos Nacionales",10573928,1184,1196],["04","Museos Nacionales y Regionales",23064739,1186,1198],["05","Fomento del Acceso al Patrimonio y Apoyo a Organizaciones Patrimoniales",23150865,1188,1200]]}},"incomes":[["05","Transferencias corrientes",2382191],["06","Rentas de la propiedad",10],["07","Ingresos de operación",458920],["08","Otros ingresos corrientes",480848],["09","Aporte fiscal",523395798],["12","Recuperación de préstamos",102897],["13","Transferencias para gastos de capital",505426],["15","Saldo inicial de caja",110]],"monthNames":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre"],"accruedMonthly":[10109004488,36394430054,54650804256,36504305044,20515235786,32961118458,31118483796,20044283592,28035488299,27955400375],"paidMonthly":[10108171073,36394426837,54650801870,36501927843,20512707110,32947551486,31096803394,19850038446,27116842205,18465991141],"paidCountA":[361,1641,2692,2216,1454,2134,1989,1706,1869,1689],"paidByChapterMonthly":{"01":[3935290639,28164561423,40307494225,26567257721,10992979012,17863981031,18201565878,10295260627,11713955568,8601373223],"02":[122050743,243240248,313880379,239039002,150905358,325381270,242223291,260571379,319098185,120617095],"03":[6050829691,7986625166,14029427266,9695631120,9368822740,14758189185,12653014225,9294206440,15083788452,9744000823]},"check":{"01":{"accrued":181060022598,"count":18424,"areas":17,"paid":176643719347,"rateCsv":"58.08","ratePaid":"56.67"},"02":{"accrued":2440725519,"count":656,"areas":1,"paid":2337006950,"rateCsv":"73.16","ratePaid":"70.06"},"03":{"accrued":114787806031,"count":17454,"areas":23,"paid":108664535108,"rateCsv":"54.08","ratePaid":"51.19"}}}</script>
+<script>
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+const data = JSON.parse($('budget-data').textContent);
+const baseUrl = 'https://presupuestoabierto.gob.cl/institutions/29';
+const lawUrl = 'https://www.dipres.gob.cl/597/articles-406493_doc_pdf.pdf';
+const baseReference = 75;
+const integer = new Intl.NumberFormat('es-CL', { useGrouping: 'always', maximumFractionDigits: 0 });
+const decimal = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const currency = (value) => '$' + integer.format(value);
+const percent = (value) => decimal.format(value) + ' %';
+const signed = (value, format) => (value > 0 ? '+' : value < 0 ? '−' : '') + format(Math.abs(value));
+const percentageOf = (value, total) => 100 * value / total;
+const normalize = (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+
+function parseCsv(csv) {
+  const records = [];
+  let record = [];
+  let field = '';
+  let quoted = false;
+  const input = csv.replace(/^\uFEFF/, '');
+  for (let i = 0; i < input.length; i++) {
+    const character = input[i];
+    if (quoted) {
+      if (character === '"' && input[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (character === '"') {
+        quoted = false;
+      } else {
+        field += character;
+      }
+    } else if (character === '"' && field === '') {
+      quoted = true;
+    } else if (character === ',') {
+      record.push(field);
+      field = '';
+    } else if (character === '\r' || character === '\n') {
+      records.push([...record, field]);
+      if (character === '\r' && input[i + 1] === '\n') i++;
+      field = '';
+      record = [];
+    } else {
+      field += character;
+    }
+  }
+  if (record.length || field) records.push([...record, field]);
+  const fields = records.shift();
+  return records.map((values) => Object.fromEntries(fields.map((name, i) => [name, values[i]])));
+}
+
+function totalOf(items, key) {
+  return items.reduce((total, item) => total + Number(item[key]), 0);
+}
+
+function groupByCode(rows, codeColumn, nameColumn) {
+  const grouped = new Map();
+  for (const row of rows) {
+    const code = row[codeColumn];
+    if (!grouped.has(code)) {
+      grouped.set(code, { code, name: row[nameColumn], amount: 0, transactions: 0, areas: 0 });
+    }
+    const group = grouped.get(code);
+    group.amount += Number(row.sum);
+    group.transactions += Number(row.count);
+    group.areas++;
+  }
+  return [...grouped.values()];
+}
+
+function rankByAmount(rows, total) {
+  const sorted = [...rows].sort((a, b) => b.amount - a.amount || a.code.localeCompare(b.code));
+  let accumulated = 0;
+  return sorted.map((row) => {
+    accumulated += row.amount;
+    return {
+      ...row,
+      share: percentageOf(row.amount, total),
+      accumulated,
+      cumulativeShare: percentageOf(accumulated, total)
+    };
+  });
+}
+
+function calculateComparison(legalPrograms, amountCsv, paid, reference) {
+  const inThousands = legalPrograms.reduce((total, program) => total + program[2], 0);
+  const authorized = inThousands * 1000;
+  const csvRate = percentageOf(amountCsv, authorized);
+  const paidRate = percentageOf(paid, authorized);
+  return { inThousands, authorized, csvRate, paidRate, csvGap: csvRate - reference, paidGap: paidRate - reference };
+}
+
+function scenarioMetrics(authorized, observed, targetPercent) {
+  const target = Math.round(authorized * Math.round(targetPercent * 100) / 10000);
+  const gap = target - observed;
+  return { target, gap, positiveGap: Math.max(0, gap) };
+}
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function write(id, text) {
+  $(id).textContent = text;
+}
+
+function link(label, url) {
+  const anchor = element('a', label);
+  anchor.href = url;
+  return anchor;
+}
+
+function pageLink(printed, viewer) {
+  return link('p. ' + printed + ' (PDF ' + viewer + ')', lawUrl + '#page=' + viewer);
+}
+
+function addRow(tbody, items, numeric = [], className) {
+  const row = element('tr', undefined, className);
+  items.forEach((item, i) => {
+    const cell = element('td', undefined, numeric.includes(i) ? 'numeric' : undefined);
+    if (item instanceof Node) cell.append(item);
+    else cell.textContent = item;
+    row.append(cell);
+  });
+  tbody.append(row);
+  return row;
+}
+
+function withNote(value, note) {
+  const group = element('span', value);
+  group.append(element('small', note));
+  return group;
+}
+
+function applyBar(target, share) {
+  target.style.setProperty('--width', Math.max(0, Math.min(share, 100)) + '%');
+}
+
+const original = parseCsv(data.csvOriginal);
+const originalFiltered = original.filter((row) => row.partida === data.partida);
+const records = parseCsv(data.csvFinal);
+const amount = totalOf(records, 'sum');
+const transactions = totalOf(records, 'count');
+const chapterGroups = groupByCode(records, 'capitulo', 'nombre_capitulo');
+chapterGroups.forEach((chapter) => { chapter.name = data.chapters[chapter.code].name; });
+const chapters = rankByAmount(chapterGroups, amount);
+const institution = chapters.find((chapter) => chapter.areas >= 5);
+const institutionRecords = records.filter((row) => row.capitulo === institution.code);
+const areas = rankByAmount(groupByCode(institutionRecords, 'area', 'nombre_area'), institution.amount);
+const areaLeader = areas[0];
+const areaNext = areas[1];
+const rankingLimit = Math.min(5, chapters.length);
+const topChapters = chapters.slice(0, rankingLimit);
+const thresholdRow = chapters.find((chapter) => chapter.accumulated * 100 >= amount * 80);
+const thresholdCount = chapters.indexOf(thresholdRow) + 1;
+const comparison = new Map(chapters.map((chapter) => {
+  const paid = data.paidByChapterMonthly[chapter.code].reduce((total, value) => total + value, 0);
+  return [chapter.code, { ...calculateComparison(data.chapters[chapter.code].programs, chapter.amount, paid, baseReference), paid }];
+}));
+const authorizedTotal = [...comparison.values()].reduce((total, row) => total + row.authorized, 0);
+const sourcePaidTotal = data.paidMonthly.reduce((total, value) => total + value, 0);
+const sourceAccruedTotal = data.accruedMonthly.reduce((total, value) => total + value, 0);
+const numberAreas = new Set(records.map((row) => row.capitulo + '/' + row.area)).size;
+
+const columns = [
+  { key: 'code', label: 'Código' },
+  { key: 'name', label: 'Nombre' },
+  { key: 'amount', label: 'Devengo', numeric: true },
+  { key: 'transactions', label: 'Transacciones', numeric: true },
+  { key: 'share', label: 'Participación', numeric: true }
+];
+const allColumns = [...columns, { key: 'cumulativeShare', label: 'Acumulado', numeric: true }];
+const explorers = [
+  { id: 'ministerio', records: chapters, denominator: amount, columns: allColumns },
+  { id: 'institucion', records: areas, denominator: institution.amount, columns }
+];
+
+function resetExplorer(view) {
+  view.sort = 'amount';
+  view.direction = -1;
+  view.selected = '';
+  $(view.id + '-search').value = '';
+}
+
+function viewOrder(a, b, view) {
+  const value = a[view.sort];
+  const difference = typeof value === 'number'
+    ? value - b[view.sort]
+    : value.localeCompare(b[view.sort], 'es');
+  return view.direction * difference || a.code.localeCompare(b.code);
+}
+
+function changeSelection(view, item, id) {
+  view.selected = view.selected === item.code ? '' : item.code;
+  renderExplorer(view);
+  $(id).focus({ preventScroll: true });
+}
+
+function renderExplorer(view) {
+  const query = normalize($(view.id + '-search').value);
+  const matched = view.records.filter((r) => normalize(r.code + ' ' + r.name).includes(query));
+  const head = $(view.id + '-head');
+  const body = $(view.id + '-body');
+  const chart = $(view.id + '-bars');
+  const selection = $(view.id + '-selection');
+  const headRow = element('tr');
+  head.replaceChildren(headRow);
+  body.replaceChildren();
+  chart.replaceChildren();
+
+  for (const column of view.columns) {
+    const th = element('th', undefined, column.numeric ? 'numeric' : undefined);
+    th.scope = 'col';
+    const active = column.key === view.sort;
+    if (active) th.setAttribute('aria-sort', view.direction === 1 ? 'ascending' : 'descending');
+    const button = element('button', column.label, 'sort');
+    button.type = 'button';
+    button.id = view.id + '-sort-' + column.key;
+    const mark = element('span', active ? (view.direction === 1 ? '▴' : '▾') : '↕', 'mark');
+    mark.setAttribute('aria-hidden', 'true');
+    button.append(mark);
+    button.addEventListener('click', () => {
+      view.direction = active ? -view.direction : (column.numeric ? -1 : 1);
+      view.sort = column.key;
+      renderExplorer(view);
+      $(button.id).focus({ preventScroll: true });
+    });
+    th.append(button);
+    headRow.append(th);
+  }
+
+  if (!matched.length) {
+    const row = addRow(body, ['Sin resultados. Prueba otro nombre o código.']);
+    row.firstChild.colSpan = view.columns.length;
+    chart.append(element('p', 'Sin resultados para graficar.', 'caption'));
+  }
+  const sorted = [...matched].sort((a, b) => viewOrder(a, b, view));
+  for (const item of sorted) {
+    const button = element('button', item.name, 'pick');
+    button.id = view.id + '-row-' + item.code;
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(view.selected === item.code));
+    button.addEventListener('click', () => changeSelection(view, item, button.id));
+    const values = [item.code, button, currency(item.amount), integer.format(item.transactions), percent(item.share)];
+    if (view.columns === allColumns) values.push(percent(item.cumulativeShare));
+    const row = addRow(body, values, [2, 3, 4, 5]);
+    row.dataset.active = String(view.selected === item.code);
+  }
+  for (const item of matched) {
+    const button = element('button', undefined, 'bar-row');
+    button.id = view.id + '-bar-' + item.code;
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(view.selected === item.code));
+    const label = element('span', undefined, 'bar-label');
+    label.append(element('span', item.code + ' · ' + item.name), element('strong', percent(item.share)));
+    const track = element('span', undefined, 'track');
+    track.setAttribute('aria-hidden', 'true');
+    const bar = element('span');
+    applyBar(bar, item.share);
+    track.append(bar);
+    button.append(label, track);
+    button.addEventListener('click', () => changeSelection(view, item, button.id));
+    chart.append(button);
+  }
+  const picked = matched.find((row) => row.code === view.selected);
+  selection.textContent = picked
+    ? picked.code + ' · ' + picked.name + ' · ' + currency(picked.amount) + ' · ' + integer.format(picked.transactions) + ' transacciones.'
+    : 'Selecciona un elemento para ver su monto y su número de transacciones.';
+  write(view.id + '-filter-status', matched.length + ' de ' + view.records.length + ' coincidencias. Denominador ' + currency(view.denominator) + '.');
+}
+
+function renderSummary() {
+  write('total-accrued', currency(amount));
+  write('total-paid', currency(sourcePaidTotal));
+  write('total-count', integer.format(transactions));
+  write('total-chapters', integer.format(chapters.length));
+  write('total-areas', integer.format(numberAreas));
+  write('total-law', currency(authorizedTotal));
+  write('tesis-inicio', 'Dos capítulos concentran ' + percent(thresholdRow.cumulativeShare) + ' del devengo registrado. El efecto sobre la demanda depende de qué se financia, cuándo se ejecuta y cómo se financia.');
+  write('ministerio-intro', 'Nivel 1 con todos los capítulos de la partida. El ranking presenta los ' + rankingLimit + ' capítulos disponibles por monto de devengo. La base suma ' + integer.format(transactions) + ' documentos en ' + numberAreas + ' áreas.');
+  $('ministerio-summary').append(
+    element('span', thresholdCount + ' capítulos para alcanzar el 80,00 %', 'tag'),
+    element('span', percent(thresholdRow.cumulativeShare) + ' acumulado con esos capítulos', 'tag')
+  );
+  write('institucion-intro', institution.name + ' (capítulo ' + institution.code + '). Registra el mayor monto entre los capítulos con al menos cinco áreas. El capítulo 03 también califica por número de áreas y el 02 tiene una sola.');
+  write('area-comparison', 'El área ' + areaLeader.code + ' (' + areaLeader.name + ') registra ' + currency(areaLeader.amount) + ' y concentra ' + percent(areaLeader.share) + ' del devengo de la Institución A. El área ' + areaNext.code + ' (' + areaNext.name + ') registra ' + currency(areaNext.amount) + ', equivalente a ' + percent(areaNext.share) + '.');
+  const paidA = comparison.get(institution.code).paid;
+  const paidCountA = data.paidCountA.reduce((sum, count) => sum + count, 0);
+  $('average-note').append(
+    'En la Institución A, el pago promedio por registro mensual de documento es ' + currency(paidA) + ' ÷ ' + integer.format(paidCountA) + ' = ' +
+    currency(paidA / paidCountA) + '. El promedio del CSV es ' + currency(institution.amount) + ' ÷ ' + integer.format(institution.transactions) +
+    ' = ' + currency(institution.amount / institution.transactions) + ' devengados por documento. Ambos se redondean al peso. Son promedios de registros, que pueden agrupar operaciones de diferentes tamaños. ',
+    link('Tabla mensual de pagos del capítulo 01', baseUrl + '/01?view=progress'), '.'
+  );
+}
+
+function renderLegalAndFunding() {
+  const lawBody = $('ley-body');
+  const programBody = $('programas-body');
+  const incomeBody = $('ingresos-body');
+  const selector = $('scenario-chapter');
+  for (const [code, legal] of Object.entries(data.chapters)) {
+    const chapter = chapters.find((item) => item.code === code);
+    const metric = comparison.get(code);
+    addRow(lawBody, [
+      code + ' · ' + chapter.name,
+      currency(chapter.amount),
+      currency(metric.paid),
+      withNote(currency(metric.authorized), integer.format(metric.inThousands) + ' miles de $'),
+      withNote(percent(metric.csvRate), signed(metric.csvGap, decimal.format.bind(decimal)) + ' pp'),
+      withNote(percent(metric.paidRate), signed(metric.paidGap, decimal.format.bind(decimal)) + ' pp'),
+      pageLink(1160, 1172)
+    ], [1, 2, 3, 4, 5]);
+    for (const [programCode, name, thousands, printed, viewer] of legal.programs) {
+      addRow(programBody, [code, programCode + ' · ' + name, integer.format(thousands), pageLink(printed, viewer)], [2]);
+    }
+    const option = element('option', code + ' · ' + chapter.name);
+    option.value = code;
+    selector.append(option);
+  }
+  const totalThousands = authorizedTotal / 1000;
+  const fiscal = data.incomes.find((row) => row[0] === '09');
+  const currentTransfers = data.incomes.find((row) => row[0] === '05');
+  const capitalTransfers = data.incomes.find((row) => row[0] === '13');
+  for (const [code, name, thousands] of data.incomes) {
+    addRow(incomeBody, [code, name, integer.format(thousands), percent(percentageOf(thousands, totalThousands))], [2, 3]);
+  }
+  addRow(incomeBody, ['', 'Ingresos totales', integer.format(totalThousands), '100,00 %'], [2, 3], 'total');
+  $('fund-text').append(
+    'El aporte fiscal previsto asciende a ' + integer.format(fiscal[2]) + ' miles de pesos (' + percent(percentageOf(fiscal[2], totalThousands)) + '). Le siguen las transferencias corrientes por ' +
+      integer.format(currentTransfers[2]) + ' miles (' + percent(percentageOf(currentTransfers[2], totalThousands)) + ') y las transferencias para gastos de capital por ' +
+      integer.format(capitalTransfers[2]) + ' miles (' + percent(percentageOf(capitalTransfers[2], totalThousands)) + '). El cuadro expresa ingresos presupuestados. La percepción efectiva se consulta en la ejecución de ingresos. ',
+    pageLink(1158, 1170)
+  );
+  write('ley-method-note', 'Los pagos de cada capítulo suman diez meses y concilian con el total ministerial. El devengo reconoce obligaciones y el portal registra el pago según su fecha de ingreso al sistema financiero.');
+  const middle = comparison.get(institution.code);
+  write('tesis-text', 'La mayor incidencia sobre la demanda potencial se juega en la composición y el momento del gasto de los capítulos que concentran los registros. En el corte, el capítulo ' + institution.code + ' reúne ' + percent(institution.share) + ' del devengo del ministerio y sus pagos equivalen al ' + percent(middle.paidRate) + ' de la autorización inicial.');
+  write('finding-concentration', 'Los capítulos ' + topChapters[0].code + ' y ' + topChapters[1].code + ' concentran ' + percent(thresholdRow.cumulativeShare) + ' de ' + currency(amount) + '. Los dos bastan para alcanzar el 80,00 % del monto del CSV.');
+  write('finding-area', 'El área ' + areaLeader.code + ' anota ' + percent(areaLeader.share) + ' del monto de la Institución A, frente a ' + percent(areaNext.share) + ' del área ' + areaNext.code + '. La brecha alcanza ' + decimal.format(areaLeader.share - areaNext.share) + ' puntos porcentuales.');
+  const closest = comparison.get('02');
+  write('finding-gap', 'El capítulo 02 registra la mayor tasa de pagos (' + percent(closest.paidRate) + '), a ' + decimal.format(Math.abs(closest.paidGap)) + ' puntos del 75,00 %. El capítulo 03 llega a ' + percent(comparison.get('03').paidRate) + ' en la misma fecha.');
+}
+
+function renderScenario(value) {
+  const code = $('scenario-chapter').value;
+  const chapter = chapters.find((item) => item.code === code);
+  const metrics = comparison.get(code);
+  const step = scenarioMetrics(metrics.authorized, metrics.paid, value);
+  const stepCsv = scenarioMetrics(metrics.authorized, chapter.amount, value);
+  write('scenario-paid', currency(metrics.paid));
+  write('scenario-target', currency(step.target));
+  write('scenario-gap', signed(step.gap, currency));
+  write('scenario-description', 'Objetivo de ' + percent(value) + ' sobre ' + currency(metrics.authorized) + ' de autorización inicial. ' +
+    (step.gap > 0 ? 'La distancia por cubrir es ' + currency(step.gap) + '.' :
+      step.gap < 0 ? 'Los pagos observados superan el objetivo por ' + currency(Math.abs(step.gap)) + '.' :
+        'Los pagos observados igualan el objetivo.'));
+  write('scenario-actual-label', percent(metrics.paidRate));
+  write('scenario-target-label', percent(value));
+  applyBar($('scenario-actual-bar'), metrics.paidRate);
+  applyBar($('scenario-target-bar'), value);
+  $('scenario-slider').setAttribute('aria-valuetext', percent(value));
+  write('scenario-csv', 'Contraste con el CSV, objetivo menos monto devengado ' + signed(stepCsv.gap, currency) + '.');
+  write('mult-formula', 'ΔY hipotético = k × (α + β · cₕ) × D, con D = ' + currency(step.positiveGap) + ' para la meta seleccionada.');
+}
+
+const referenceChapter = institution.code;
+const scenarioInput = $('scenario-percent');
+const scenarioSlider = $('scenario-slider');
+
+function setScenario(value) {
+  scenarioInput.value = value.toFixed(2);
+  scenarioSlider.value = String(value);
+  renderScenario(value);
+}
+
+function checkedPercent() {
+  if (scenarioInput.value === '' || !scenarioInput.validity.valid) return null;
+  return scenarioInput.valueAsNumber;
+}
+
+function renderMethod() {
+  write('data-period', 'Año 2026, de enero a octubre. Corte del portal al ' + data.cutoff + '. Descarga del CSV el ' + data.downloaded + '.');
+  write('file-hash', data.csvFinalHash);
+  const key = (row) => [row.partida, row.capitulo, row.area].join('/');
+  const duplicates = (rows) => rows.length - new Set(rows.map(key)).size;
+  const blanks = (rows) => rows.reduce((count, row) => count + Object.values(row).filter((value) => !value?.trim()).length, 0);
+  const rawA = originalFiltered.filter((row) => row.capitulo === institution.code);
+  const areaAmount = totalOf(areas, 'amount');
+  const areaTransactions = totalOf(areas, 'transactions');
+  const sourceAmount = totalOf(originalFiltered, 'sum');
+  const sourceCount = totalOf(originalFiltered, 'count');
+  const sortedShareSum = (rows) => rows.reduce((sum, item) => sum + Math.round(item.share * 100), 0) / 100;
+  const aMetric = comparison.get(institution.code);
+  const aCheck = data.check[institution.code];
+  const variants = $('validaciones-body');
+  addRow(variants, ['V1 · Áreas frente a Institución A',
+    numberAreas + ' registros en el universo total. Las ' + areas.length + ' áreas del capítulo A suman ' + currency(areaAmount) + ' y ' + integer.format(areaTransactions) +
+    ' documentos. El original filtrado por ese capítulo suma ' + currency(totalOf(rawA, 'sum')) + ' y ' + integer.format(totalOf(rawA, 'count')) + ' documentos. Diferencias de ' +
+    currency(areaAmount - totalOf(rawA, 'sum')) + ' y ' + integer.format(areaTransactions - totalOf(rawA, 'count')) + ' documentos.']);
+  addRow(variants, ['V2 · Capítulos frente al CSV original',
+    original.length + ' filas de origen, ' + originalFiltered.length + ' para la partida 29, ' + records.length + ' finales. Original filtrado ' + currency(sourceAmount) + ' y ' +
+    integer.format(sourceCount) + ' documentos. Capítulos ' + currency(totalOf(chapters, 'amount')) + ' y ' + integer.format(totalOf(chapters, 'transactions')) +
+    ' documentos. Diferencias atribuibles a limpieza de ' + currency(amount - sourceAmount) + ' y ' + integer.format(transactions - sourceCount) + ' documentos.']);
+  addRow(variants, ['V3 · Claves y vacíos',
+    'Original filtrado, ' + duplicates(originalFiltered) + ' claves repetidas y ' + blanks(originalFiltered) + ' campos vacíos. Final, ' +
+    duplicates(records) + ' claves repetidas y ' + blanks(records) + ' campos vacíos. La clave combina partida, capítulo y área.']);
+  addRow(variants, ['V4 · Unidades',
+    'El CSV y la serie de pagos están en pesos. En la ley, los ' + integer.format(aMetric.inThousands) + ' miles de pesos del capítulo A se multiplican por 1.000 = ' +
+    currency(aMetric.authorized) + '. La suma de los programas concilia con el cuadro por capítulo de la ley.']);
+  addRow(variants, ['V5 · Participaciones y redondeo',
+    'Montos sobre el total del ministerio o de A según la vista. Antes de redondear, ambos universos suman 100,00 %. Suma de participaciones mostradas, capítulos ' +
+    percent(sortedShareSum(chapters)) + ' y áreas de A ' + percent(sortedShareSum(areas)) + '. Para el 80,00 % se usa el acumulado sin redondear.']);
+
+  const monthly = $('mensual-body');
+  data.monthNames.forEach((name, i) => {
+    addRow(monthly, [
+      name, currency(data.accruedMonthly[i]), currency(data.paidMonthly[i]), currency(data.paidByChapterMonthly['01'][i]),
+      currency(data.paidByChapterMonthly['02'][i]), currency(data.paidByChapterMonthly['03'][i])
+    ], [1, 2, 3, 4, 5]);
+  });
+  addRow(monthly, ['Total a octubre', currency(sourceAccruedTotal), currency(sourcePaidTotal), ...['01', '02', '03'].map((code) => currency(comparison.get(code).paid))], [1, 2, 3, 4, 5], 'total');
+  write('monthly-note', 'La serie mensual de devengo suma ' + currency(sourceAccruedTotal) + ' y el CSV institucional suma ' + currency(amount) +
+    '. La serie mensual de pagos suma ' + currency(sourcePaidTotal) + ', una distancia de ' + currency(amount - sourcePaidTotal) + ' respecto del devengo. ' +
+    ' Los pagos registrados de los tres capítulos concilian con el total ministerial cada mes.');
+
+  const checks = $('ia-checks');
+  const sumCheck = element('li', 'Suma. Se agregaron las ' + areas.length + ' áreas de A usando sum en JavaScript. Resultado ' + currency(areaAmount) +
+    ', igual a ' + currency(aCheck.accrued) + ' al sumar las filas originales en Python. En el ministerio, las filas suman exactamente el devengo de la vista mensual. ');
+  sumCheck.append(link('CSV de la partida', baseUrl), ' y ', link('vista mensual', baseUrl + '?view=progress'), '.');
+  const conversionCheck = element('li', 'Conversión. Los GASTOS de los cinco programas del capítulo 01 suman ' + integer.format(aMetric.inThousands) +
+    ' miles de pesos, cifra que coincide con el cuadro por capítulo. Al multiplicar por 1.000, el resultado es ' + currency(aMetric.authorized) + '. ');
+  conversionCheck.append(pageLink(1160, 1172), ' y el detalle por programa en Pagos y ley.');
+  const rateCheck = element('li', 'Tasa de pagos del capítulo 01. ' + currency(aMetric.paid) + ' ÷ ' + currency(aMetric.authorized) +
+    ' × 100 = ' + percent(aMetric.paidRate) + '. La misma operación con aritmética decimal en Python dio ' +
+    percent(Number(aCheck.ratePaid)) + '. La tasa calculada con el CSV fue ' + percent(aMetric.csvRate) + ' en ambos cálculos. ');
+  rateCheck.append(link('Pagado, capítulo 01', baseUrl + '/01?view=progress'), ' y ', pageLink(1160, 1172), '.');
+  checks.append(sumCheck, conversionCheck, rateCheck);
+  write('calculation-code', [
+    totalOf, percentageOf, groupByCode, rankByAmount, calculateComparison, scenarioMetrics
+  ].map((calculation) => calculation.toString()).join('\n\n'));
+}
+
+function downloadCsv(filename, csv) {
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const download = element('a');
+  download.href = url;
+  download.download = filename;
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+renderSummary();
+explorers.forEach((view) => {
+  resetExplorer(view);
+  renderExplorer(view);
+  $(view.id + '-search').addEventListener('input', () => renderExplorer(view));
+});
+renderLegalAndFunding();
+renderMethod();
+$('scenario-chapter').value = referenceChapter;
+setScenario(baseReference);
+scenarioSlider.addEventListener('input', () => setScenario(scenarioSlider.valueAsNumber));
+scenarioInput.addEventListener('input', () => {
+  const value = checkedPercent();
+  if (value === null) return;
+  scenarioSlider.value = String(value);
+  renderScenario(value);
+});
+scenarioInput.addEventListener('change', () => setScenario(checkedPercent() ?? scenarioSlider.valueAsNumber));
+$('scenario-chapter').addEventListener('change', () => renderScenario(scenarioSlider.valueAsNumber));
+$('download-final').addEventListener('click', () => downloadCsv('culturas_2026_final.csv', data.csvFinal));
+$('download-original').addEventListener('click', () => downloadCsv('culturas_2026_original.csv', data.csvOriginal));
+$('reset').addEventListener('click', () => {
+  explorers.forEach((view) => {
+    resetExplorer(view);
+    renderExplorer(view);
+  });
+  $('scenario-chapter').value = referenceChapter;
+  setScenario(baseReference);
+  write('reset-status', 'Exploradores y escenario restablecidos. Meta de 75,00 %.');
+});
+
+</script>
+</body>
+</html>
